@@ -2,22 +2,36 @@
   "name": "secrets---starting-code",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "homepage": "https://github.com/MoAli5-DQRX/authentication-project#readme",
+  "bugs": {
+    "url": "https://github.com/MoAli5-DQRX/authentication-project/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MoAli5-DQRX/authentication-project.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.2.2",
-    "dotenv": "^17.2.4",
+    "dotenv": "^17.4.2",
     "ejs": "^4.0.1",
     "express": "^5.2.1",
-    "mongoose": "^9.1.6",
+    "express-session": "^1.19.0",
+    "md5": "^2.3.0",
+    "mongoose": "^7.8.9",
     "mongoose-encryption": "^2.1.2",
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.14",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-local": "^1.0.0",
+    "passport-local-mongoose": "^9.0.1"
   }
 }
