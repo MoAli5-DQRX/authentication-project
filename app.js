@@ -1,26 +1,27 @@
-require("dotenv").config();
+require('dotenv').config();
 
 const express = require("express");
 const bodyParser = require("body-parser");
 const ejs = require("ejs");
-const app = express();
 const mongoose = require("mongoose");
 const encrypt = require("mongoose-encryption");
 
-mongoose.connect("mongodb://127.0.0.1:27017/userDB");
-
-const userSchema = new mongoose.Schema({ email: String, password: String });
-
-userSchema.plugin(encrypt, {
-  secret: process.env.SECRET,
-  encryptedFields: ["password"],
-});
-
-const User = new mongoose.model("User", userSchema);
+const app = express();
 
 app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
+
+mongoose.connect("mongodb://127.0.0.1:27017/userDB");
+
+const userSchema = new mongoose.Schema({
+  email: String,
+  password: String,
+});
+
+userSchema.plugin(encrypt, { secret: process.env.SECRET, encryptedFields: ["password"] });
+
+const User = mongoose.model("User", userSchema);
 
 app.get("/", (req, res) => {
   res.render("home");
@@ -34,19 +35,21 @@ app.get("/register", (req, res) => {
   res.render("register");
 });
 
+app.get("/secrets", (req, res) => {
+  res.render("secrets");
+});
+
 app.post("/register", async (req, res) => {
+  const newUser = new User({
+    email: req.body.username,
+    password: req.body.password,
+  });
+
   try {
-    const newUser = new User({
-      email: req.body.username,
-      password: req.body.password,
-    });
-
     await newUser.save();
-
-    res.render("secrets");
+    res.redirect("/secrets");
   } catch (err) {
     console.log(err);
-    res.redirect("/register");
   }
 });
 
@@ -56,13 +59,14 @@ app.post("/login", async (req, res) => {
 
   const foundUser = await User.findOne({ email: username });
 
-  if (foundUser) {
-    if (foundUser.password === password) {
-      res.render("secrets");
-    }
+  if (foundUser.password === password) {
+    console.log("User does exist.");
+    res.render("secrets");
+  } else {
+    console.log("User does not exist.");
   }
 });
 
-app.listen(3000, (req, res) => {
+app.listen(3000, () => {
   console.log("Server started on port 3000.");
 });
